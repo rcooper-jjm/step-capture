@@ -22,8 +22,9 @@ $refs = @(
 
 $sources = Get-ChildItem (Join-Path $root 'src') -Filter *.cs | ForEach-Object { $_.FullName }
 
-& $csc /nologo /target:winexe /optimize+ /platform:anycpu "/out:$(Join-Path $bin 'StepCapture.exe')" `
+$cscOutput = & $csc /nologo /target:winexe /optimize+ /platform:anycpu "/out:$(Join-Path $bin 'StepCapture.exe')" `
     "/win32manifest:$(Join-Path $root 'app.manifest')" @refs @sources
+$cscOutput | ForEach-Object { Write-Host $_ }
 if ($LASTEXITCODE -ne 0) { throw "Build failed (exit $LASTEXITCODE)" }
 Write-Host "Built $(Join-Path $bin 'StepCapture.exe')"
 

@@ -5,7 +5,7 @@ A replacement for Windows Steps Recorder (psr.exe), which Microsoft is deprecati
 ## Use it
 
 1. Run `bin\StepCapture.exe`. A gray dot appears in the notification area.
-2. Press **Ctrl+Alt+F9** (or left-click the tray icon) and enter the ticket number, for example `Ticket-293440`.
+2. Press **Ctrl+Alt+F9** (or left-click the tray icon) and enter a name for the recording, for example `Ticket-294514` or `Printer driver install`. Leave it blank to get `Recording-<date>-<time>`.
 3. Work normally. The icon turns red while recording.
 4. Press **Ctrl+Alt+F9** again to stop. The recording is saved to `%USERPROFILE%\TicketCaptures\<name>.zip`. Click the notification to open the folder.
 

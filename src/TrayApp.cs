@@ -96,10 +96,10 @@ namespace StepCapture
         private void StartRecording()
         {
             if (state != RecState.Idle) return;
-            string name = InputForm.Prompt("Start recording", "Ticket number or recording name:", "Ticket-");
+            string name = InputForm.Prompt("Start recording", "Recording name (for example a ticket number or task):", "");
             if (name == null) return;
             name = name.Trim();
-            if (name.Length == 0 || name == "Ticket-") name = "Recording-" + DateTime.Now.ToString("yyyyMMdd-HHmm");
+            if (name.Length == 0) name = "Recording-" + DateTime.Now.ToString("yyyyMMdd-HHmm");
             name = SessionWriter.SafeName(name);
 
             try
@@ -366,14 +366,30 @@ namespace StepCapture
             ShowInTaskbar = true;
             TopMost = true;
             StartPosition = FormStartPosition.CenterScreen;
-            AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(420, 120);
+            AutoScaleMode = AutoScaleMode.None;
             Font = SystemFonts.MessageBoxFont;
 
-            var lbl = new Label { Text = label, Left = 12, Top = 12, Width = 396, AutoSize = false, Height = 20 };
-            box = new TextBox { Left = 12, Top = 38, Width = 396, Text = value };
-            var ok = new Button { Text = "OK", DialogResult = DialogResult.OK, Left = 252, Top = 78, Width = 75 };
-            var cancel = new Button { Text = "Cancel", DialogResult = DialogResult.Cancel, Left = 333, Top = 78, Width = 75 };
+            // Lay out from the font height, not fixed pixels, so the dialog is right at any DPI.
+            int u = Font.Height;                    // one text line
+            int pad = u;                            // outer margin
+            int width = Math.Max(u * 26, TextRenderer.MeasureText(label, Font).Width + 8);
+            int buttonH = u * 2;                    // about double the old fixed 23 px height
+            int buttonW = Math.Max(u * 6, TextRenderer.MeasureText("Cancel", Font).Width + u * 2);
+
+            var lbl = new Label { Text = label, Left = pad, Top = pad, Width = width, Height = u + 4, AutoSize = false };
+            box = new TextBox { Left = pad, Top = lbl.Bottom + u / 2, Width = width, Text = value };
+            int buttonTop = box.Bottom + u;
+            var cancel = new Button
+            {
+                Text = "Cancel", DialogResult = DialogResult.Cancel,
+                Width = buttonW, Height = buttonH, Top = buttonTop, Left = pad + width - buttonW
+            };
+            var ok = new Button
+            {
+                Text = "OK", DialogResult = DialogResult.OK,
+                Width = buttonW, Height = buttonH, Top = buttonTop, Left = cancel.Left - buttonW - u / 2
+            };
+            ClientSize = new Size(width + pad * 2, buttonTop + buttonH + pad);
             Controls.AddRange(new Control[] { lbl, box, ok, cancel });
             AcceptButton = ok;
             CancelButton = cancel;
