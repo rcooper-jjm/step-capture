@@ -128,7 +128,7 @@ namespace StepCapture
                     string html;
                     using (var r = new StreamReader(z.GetEntry("steps.html").Open())) html = r.ReadToEnd();
                     check(html.Contains("&lt;with&gt; &amp; markup"), "HTML escapes note text");
-                    check(html.IndexOf('—') < 0, "no em dashes in report");
+                    check(html.IndexOf((char)0x2014) < 0, "no em dashes in report");
 
                     var img = z.Entries.First(e => e.FullName.EndsWith(".jpg"));
                     using (var s = img.Open())
