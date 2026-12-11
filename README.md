@@ -94,7 +94,7 @@ Uses the C# compiler that ships with Windows (.NET Framework 4.x). No SDK or ins
 
 ```powershell
 .\build.ps1          # builds bin\StepCapture.exe
-.\build.ps1 -Test    # builds, then runs the self-test
+.\build.ps1 -Test    # builds, then runs the self-test (or double-click build.cmd)
 ```
 
 The self-test (`StepCapture.exe --selftest <folder>`) runs the real capture, merge, save, zip, and crash-recovery path on synthetic events. It injects no mouse or keyboard input. It does take real screenshots of the current desktop; `build.ps1 -Test` deletes them afterwards.
